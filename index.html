@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pamela &amp; Stepherson — 24 de Outubro de 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ── Paleta base — bege/marfim como cor dominante ── */
+      --ivory:       #faf5f0;
+      --ivory-dim:   #f0e8de;
+      --cream:       #f3ebe2;
+      --wine:        #7a0a12;
+      --wine-mid:    #9b1a2a;
+      --wine-light:  rgba(155,26,42,.55);
+      --wine-deep:   #3e0508;
+      --blush:       #c2394a;
+      --gold:        #b8924a;
+      --gold-light:  #a87c38;
+      --gold-pale:   rgba(184,146,74,.18);
+      --sage:        #7a8c78;
+      --text:        #2e1a1c;
+      --text-soft:   #6a4a4e;
+      --overlay:     rgba(20,4,6,.72);
+      --glass:       rgba(122,10,18,.04);
+      --glass-border:rgba(184,146,74,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY (sutil, sobre fundo claro) ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: .015;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 3.5rem;
+      height: 72px;
+      background: rgba(250,245,240,.85);
+      backdrop-filter: blur(22px) saturate(1.6);
+      -webkit-backdrop-filter: blur(22px) saturate(1.6);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background .4s, height .3s;
+    }
+    nav.scrolled {
+      background: rgba(250,245,240,.96);
+      height: 60px;
+      box-shadow: 0 4px 24px rgba(122,10,18,.06);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300; font-style: italic;
+      font-size: 1.15rem; color: var(--wine);
+      letter-spacing: .06em; white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 2.8rem; align-items: center;
+    }
+    .nav-links a {
+      font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--text-soft); text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--wine); transform: scaleX(0);
+      transition: transform .3s ease; transform-origin: center;
+    }
+    .nav-links a:hover { color: var(--wine); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+    .nav-hamburger span { display: block; width: 24px; height: 1.5px; background: var(--wine); transition: .3s; }
+
+    /* ── HERO — fundo bege/marfim claro ── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 15%, rgba(184,146,74,.10) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 85% 85%, rgba(122,10,18,.05) 0%, transparent 60%),
+        linear-gradient(160deg, #faf5f0 0%, #f3ebe2 45%, #f5ede3 100%);
+    }
+
+    .hero-orb {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+    }
+    .hero-orb-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(122,10,18,.06) 0%, transparent 70%);
+      top: -200px; left: -180px;
+      animation: orbFloat1 18s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(184,146,74,.10) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      animation: orbFloat2 22s ease-in-out infinite;
+    }
+    .hero-orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(122,10,18,.05) 0%, transparent 70%);
+      top: 50%; left: 60%;
+      animation: orbFloat3 16s ease-in-out infinite;
+    }
+    @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,20px)} }
+    @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,-30px)} }
+    @keyframes orbFloat3 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(15px,-15px)} 66%{transform:translate(-10px,20px)} }
+
+    .hero-ring {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+      border: 1px solid;
+    }
+    .hero-ring-1 {
+      width: 520px; height: 520px;
+      border-color: rgba(122,10,18,.10);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      animation: ringPulse 8s ease-in-out infinite;
+    }
+    .hero-ring-2 {
+      width: 380px; height: 380px;
+      border-color: rgba(184,146,74,.22);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      animation: ringPulse 8s ease-in-out infinite .5s;
+    }
+    .hero-ring-3 {
+      width: 240px; height: 240px;
+      border-color: rgba(122,10,18,.14);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      animation: ringPulse 8s ease-in-out infinite 1s;
+    }
+    @keyframes ringPulse {
+      0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}
+      50%{opacity:.4;transform:translate(-50%,-50%) scale(1.02)}
+    }
+
+    .particle {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+      background: var(--gold);
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .6rem; letter-spacing: .55em; text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 2.2rem;
+      opacity: 0; animation: fadeUp .9s .3s cubic-bezier(.22,1,.36,1) forwards;
+      display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: .8;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300; line-height: 1;
+      color: var(--wine-deep);
+      opacity: 0; animation: fadeUp 1.1s .55s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-name-first { font-size: clamp(4.5rem,14vw,10rem); font-style: italic; display: block; }
+    .hero-amp {
+      display: block;
+      font-size: clamp(1rem,.045em+1rem,1.6rem);
+      letter-spacing: .5em; color: var(--gold-light);
+      margin: .4rem 0; font-style: normal; font-weight: 200;
+    }
+    .hero-name-last { font-size: clamp(4.5rem,14vw,10rem); font-style: italic; display: block; }
+    .hero-name-glow {
+      text-shadow: 0 0 60px rgba(184,146,74,.15);
+    }
+
+    .hero-ornament {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin: 2.4rem auto;
+      opacity: 0; animation: fadeUp .8s .8s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-ornament-line { width: 60px; height: 1px; background: linear-gradient(90deg,transparent,var(--gold)); }
+    .hero-ornament-line:last-child { background: linear-gradient(90deg,var(--gold),transparent); }
+    .hero-ornament-diamond {
+      width: 6px; height: 6px; background: var(--wine);
+      transform: rotate(45deg); opacity: .85;
+    }
+
+    .hero-date-badge {
+      display: inline-flex; flex-direction: column; align-items: center;
+      gap: .3rem;
+      opacity: 0; animation: fadeUp .8s .95s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-date-text {
+      font-family: 'Cinzel', serif;
+      font-size: .68rem; letter-spacing: .35em; color: var(--text-soft);
+    }
+    .hero-date-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem,2.5vw,1.45rem);
+      font-weight: 400; color: var(--wine);
+      letter-spacing: .15em;
+    }
+
+    .hero-tagline {
+      margin-top: 1.6rem;
+      font-size: .72rem; letter-spacing: .45em; text-transform: uppercase;
+      color: rgba(46,26,28,.45);
+      opacity: 0; animation: fadeUp .8s 1.1s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3.5rem;
+      display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp .8s 1.3s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: 1rem 2.8rem;
+      font-family: 'Cinzel', serif; font-size: .62rem;
+      letter-spacing: .28em; text-transform: uppercase;
+      text-decoration: none; border-radius: 1px;
+      transition: all .35s cubic-bezier(.22,1,.36,1);
+      cursor: pointer; border: 1px solid transparent;
+      position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,.1);
+      transform: translateX(-100%) skewX(-15deg);
+      transition: transform .45s ease;
+    }
+    .btn:hover::before { transform: translateX(120%) skewX(-15deg); }
+
+    .btn-primary {
+      background: var(--wine); color: var(--ivory);
+      border-color: var(--wine);
+      box-shadow: 0 4px 30px rgba(122,10,18,.22), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .btn-primary:hover {
+      background: var(--wine-mid);
+      box-shadow: 0 8px 40px rgba(122,10,18,.32), inset 0 1px 0 rgba(255,255,255,.12);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--wine-deep);
+      border-color: rgba(122,10,18,.35);
+    }
+    .btn-outline:hover {
+      border-color: var(--wine);
+      background: rgba(122,10,18,.05);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .6rem;
+      opacity: 0; animation: fadeIn 1s 2s forwards;
+      color: rgba(46,26,28,.4); font-size: .55rem; letter-spacing: .3em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(122,10,18,.4), transparent);
+      animation: scrollLineAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollLineAnim { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(.6);opacity:.4} }
+    @keyframes fadeIn { to{opacity:1} }
+
+    /* ── SECTION UNIVERSAL ── */
+    .section-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem; letter-spacing: .45em; text-transform: uppercase;
+      color: var(--wine); margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: .9rem;
+    }
+    .section-eyebrow::before {
+      content: ''; display: block; width: 28px; height: 1px;
+      background: var(--gold); opacity: .8; flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300; font-size: clamp(2.2rem,5vw,3.6rem);
+      line-height: 1.15; margin-bottom: 1.5rem;
+      color: var(--wine-deep);
+    }
+    .section-title em { font-style: italic; color: var(--wine); }
+    .section-body {
+      font-size: .92rem; line-height: 2; color: var(--text-soft); max-width: 560px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      padding: 1.5rem 0;
+    }
+    .divider-line { flex: 1; max-width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-pale) 50%, transparent); }
+    .divider-icon { color: var(--gold); font-size: .8rem; opacity: .7; }
+
+
+
+    /* ── COUNTDOWN — mantém vinho escuro como contraste forte ── */
+    #countdown-section {
+      padding: 7rem 2rem;
+      background: linear-gradient(160deg, var(--wine-deep) 0%, #200508 50%, var(--wine-deep) 100%);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    #countdown-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+      background-size: 180px;
+      opacity: .04; pointer-events: none;
+    }
+    #countdown-section::after {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,74,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .countdown-header { position: relative; z-index: 1; }
+    #countdown-section .section-eyebrow { justify-content: center; color: var(--gold-light); }
+    #countdown-section .section-eyebrow::before { display: none; }
+    #countdown-section .section-title { color: var(--ivory); margin: 0 auto 4rem; }
+
+    .countdown-grid {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .countdown-item { position: relative; }
+    .countdown-block {
+      width: 130px; height: 130px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(250,245,240,.05);
+      border: 1px solid rgba(184,146,74,.3);
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+      position: relative; overflow: hidden;
+      transition: border-color .3s, background .3s;
+    }
+    .countdown-block::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, rgba(184,146,74,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .countdown-block::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .55;
+    }
+    .countdown-block:hover {
+      background: rgba(250,245,240,.08);
+      border-color: rgba(184,146,74,.55);
+    }
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem; font-weight: 300;
+      color: var(--ivory); line-height: 1;
+      transition: transform .3s;
+    }
+    .countdown-num.bump { animation: numBump .3s cubic-bezier(.22,1,.36,1); }
+    @keyframes numBump { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+    .countdown-label {
+      font-family: 'Cinzel', serif;
+      font-size: .48rem; letter-spacing: .38em; text-transform: uppercase;
+      color: rgba(250,245,240,.6); margin-top: .4rem;
+    }
+    .countdown-connector {
+      display: flex; align-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; color: rgba(184,146,74,.4);
+      margin-top: 0; padding-bottom: 20px;
+      align-self: center;
+    }
+
+    /* ── PRESENTES ── */
+    #presentes-section {
+      padding: 9rem 2rem;
+      background: var(--ivory);
+      position: relative;
+    }
+    .presentes-inner { max-width: 1100px; margin: 0 auto; }
+    .presentes-header { margin-bottom: 4rem; }
+
+    .gifts-progress-wrap {
+      margin-top: 2.5rem; max-width: 560px;
+    }
+    .gifts-progress-stats {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: .7rem;
+    }
+    .gifts-progress-text { font-size: .72rem; letter-spacing: .1em; color: var(--text-soft); }
+    .gifts-progress-pct {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--wine);
+    }
+    .gifts-progress-track {
+      height: 3px; background: var(--ivory-dim);
+      border-radius: 2px; overflow: hidden; position: relative;
+    }
+    .gifts-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wine), var(--blush), var(--gold));
+      border-radius: 2px;
+      transition: width .8s cubic-bezier(.22,1,.36,1);
+      position: relative;
+    }
+    .gifts-progress-fill::after {
+      content: '';
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* Firebase status banner */
+    #fb-status.connected { background: rgba(122,10,18,.06); border-color: rgba(122,10,18,.18); }
+    #fb-status.connected #fb-status-dot { background: var(--wine); animation: none; }
+    #fb-status.error { background: rgba(180,60,60,.08); border-color: rgba(180,60,60,.25); }
+    #fb-status.error #fb-status-dot { background: #b43c3c; animation: none; }
+    @keyframes fbPulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* category */
+    .gifts-category { margin-bottom: 5rem; }
+    .category-header {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .category-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400; color: var(--wine-deep);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .category-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(122,10,18,.18), transparent);
+    }
+
+    /* gift cards */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .gift-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 1.6rem 1.4rem;
+      border: 1px solid rgba(122,10,18,.12);
+      transition: all .35s cubic-bezier(.22,1,.36,1);
+      position: relative; cursor: pointer;
+      overflow: hidden;
+    }
+    .gift-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, rgba(184,146,74,.04) 0%, transparent 60%);
+      pointer-events: none; transition: opacity .3s;
+    }
+    .gift-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--wine), var(--blush));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .gift-card:hover:not(.taken)::after { transform: scaleX(1); }
+    .gift-card:hover:not(.taken) {
+      border-color: rgba(122,10,18,.3);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(122,10,18,.15);
+    }
+    .gift-card.taken {
+      background: #faf6f3; cursor: default;
+      border-color: rgba(122,10,18,.1);
+    }
+    .gift-card.taken::after { background: var(--gold); transform: scaleX(1); }
+    .gift-card.custom-card {
+      border-style: dashed; background: #fffaf7;
+    }
+    .gift-card.custom-card::after {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .gift-taken-check {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--wine);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem; color: #fff;
+      box-shadow: 0 3px 12px rgba(122,10,18,.35);
+    }
+
+    .gift-emoji { font-size: 1.8rem; margin-bottom: .8rem; display: block; }
+    .gift-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem; font-weight: 400; color: var(--wine-deep);
+      margin-bottom: .3rem; line-height: 1.3;
+    }
+    .gift-desc {
+      font-size: .74rem; color: var(--text-soft);
+      line-height: 1.55; margin-bottom: 1rem;
+    }
+    .gift-buyer {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--wine); background: rgba(122,10,18,.08);
+      padding: .3rem .8rem; border-radius: 20px; display: inline-block;
+    }
+    .gift-cta {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--wine); border: 1px solid rgba(122,10,18,.35);
+      padding: .4rem 1rem; border-radius: 20px; display: inline-block;
+      transition: all .25s ease;
+    }
+    .gift-card:hover .gift-cta {
+      background: var(--wine); color: #fff;
+      border-color: var(--wine);
+    }
+    .gift-cta-gold { color: var(--gold-light); border-color: rgba(184,146,74,.5); }
+    .gift-card:hover .gift-cta-gold {
+      background: var(--gold); color: #fff; border-color: var(--gold);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,2,4,.7);
+      backdrop-filter: blur(12px) saturate(1.4);
+      z-index: 300; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--ivory);
+      max-width: 440px; width: 100%;
+      border-radius: 4px; padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+      animation: modalIn .45s cubic-bezier(.22,1,.36,1) forwards;
+      border: 1px solid rgba(184,146,74,.3);
+      box-shadow: 0 40px 100px rgba(10,2,4,.35);
+    }
+    .modal::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      width: 28px; height: 28px;
+      background: none; border: 1px solid rgba(122,10,18,.2); border-radius: 50%;
+      cursor: pointer; color: var(--text-soft);
+      font-size: .85rem; display: flex; align-items: center; justify-content: center;
+      transition: all .25s;
+    }
+    .modal-close:hover { background: var(--wine); color: #fff; border-color: var(--wine); }
+    .modal-gift-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--wine-deep); margin-bottom: .4rem;
+      font-weight: 400;
+    }
+    .modal-subtitle {
+      font-size: .82rem; color: var(--text-soft);
+      margin-bottom: 2rem; line-height: 1.6;
+    }
+
+    .modal-field { margin-bottom: 1.2rem; }
+    .modal-label {
+      display: block;
+      font-family: 'Cinzel', serif; font-size: .56rem;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--text-soft);
+      margin-bottom: .5rem;
+    }
+    .modal input, .modal textarea {
+      width: 100%; padding: .9rem 1.1rem;
+      border: 1px solid rgba(122,10,18,.2); border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .9rem; font-weight: 300;
+      color: var(--text); outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      background: #fff;
+    }
+    .modal textarea { resize: vertical; min-height: 80px; }
+    .modal input:focus, .modal textarea:focus {
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px rgba(122,10,18,.08);
+    }
+    .modal .btn { width: 100%; justify-content: center; margin-top: .4rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background: linear-gradient(180deg, var(--ivory) 0%, #f0e5da 100%);
+      border-top: 1px solid rgba(184,146,74,.2);
+      position: relative; overflow: hidden;
+    }
+    .footer-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; font-weight: 300;
+      color: rgba(122,10,18,.06); line-height: 1;
+      margin-bottom: -1rem; letter-spacing: -.02em;
+    }
+    .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; font-style: italic;
+      color: var(--wine); letter-spacing: .05em; margin-bottom: 1rem;
+    }
+    .footer-date {
+      font-family: 'Cinzel', serif; font-size: .6rem;
+      letter-spacing: .45em; text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: .5rem;
+    }
+    .footer-location {
+      font-size: .7rem; letter-spacing: .2em; color: var(--text-soft);
+    }
+    .footer-heart {
+      margin: 2rem auto 0;
+      font-size: 1rem; color: var(--wine); opacity: .5;
+      animation: heartBeat 2.5s ease-in-out infinite;
+    }
+    @keyframes heartBeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 190;
+      background: rgba(250,245,240,.98);
+      flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-style: italic;
+      color: var(--wine-deep); text-decoration: none;
+      transition: color .25s;
+    }
+    .mobile-menu a:hover { color: var(--wine); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .historia-inner { grid-template-columns: 1fr; gap: 4rem; }
+      .historia-photo-wrap { max-width: 420px; margin: 0 auto; }
+    }
+    @media (max-width: 720px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .countdown-block { width: 100px; height: 100px; }
+      .countdown-num { font-size: 2.8rem; }
+      .countdown-connector { display: none; }
+      .gifts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .hero-name-first, .hero-name-last { font-size: clamp(3.8rem,18vw,6rem); }
+      .countdown-grid { gap: 1rem; }
+      .countdown-block { width: 80px; height: 80px; }
+      .countdown-num { font-size: 2.2rem; }
+      .countdown-label { font-size: .4rem; }
+      .gifts-grid { grid-template-columns: 1fr; }
+      .btn { padding: .9rem 2rem; font-size: .58rem; }
+      #presentes-section { padding: 6rem 1.2rem; }
+      #historia { padding: 6rem 1.2rem; }
+      #countdown-section { padding: 5rem 1.2rem; }
+    }
+
+    .gift-card { will-change: transform; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#hero" class="nav-logo">P &amp; S</a>
+    <div class="nav-links">
+      <a href="#hero">Início</a>
+      <a href="#countdown-section">Contagem</a>
+      <a href="#presentes">Presentes</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#hero"             onclick="closeMobileMenu()">Início</a>
+    <a href="#countdown-section"onclick="closeMobileMenu()">Contagem</a>
+    <a href="#presentes"        onclick="closeMobileMenu()">Presentes</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-ring hero-ring-3"></div>
+    <div id="particles-container"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Você está convidado</p>
+
+      <h1 class="hero-names">
+        <span class="hero-name-first hero-name-glow">Pamela</span>
+        <span class="hero-amp">&amp;</span>
+        <span class="hero-name-last hero-name-glow">Stepherson</span>
+      </h1>
+
+      <div class="hero-ornament">
+        <div class="hero-ornament-line"></div>
+        <div class="hero-ornament-diamond"></div>
+        <div class="hero-ornament-line"></div>
+      </div>
+
+      <div class="hero-date-badge">
+        <span class="hero-date-text">Data da cerimônia</span>
+        <span class="hero-date-main">24 · Outubro · 2026</span>
+      </div>
+
+      <p class="hero-tagline">Campina Grande · Paraíba · Brasil</p>
+
+      <div class="hero-cta">
+        <a href="#presentes"          class="btn btn-primary">Lista de Presentes</a>
+        <a href="#countdown-section" class="btn btn-outline">Contagem Regressiva</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Rolar</span>
+    </div>
+  </section>
+
+
+
+  <!-- COUNTDOWN -->
+  <section id="countdown-section">
+    <div class="countdown-header">
+      <div class="section-eyebrow" style="justify-content:center;margin-bottom:.8rem">
+        <span>Contagem Regressiva</span>
+      </div>
+      <h2 class="section-title" style="color:var(--ivory);margin:0 auto 4rem">
+        Faltam apenas…
+      </h2>
+    </div>
+    <div class="countdown-grid">
+      <div class="countdown-item">
+        <div class="countdown-block">
+          <div class="countdown-num" id="cd-days">--</div>
+          <div class="countdown-label">Dias</div>
+        </div>
+      </div>
+      <div class="countdown-connector">·</div>
+      <div class="countdown-item">
+        <div class="countdown-block">
+          <div class="countdown-num" id="cd-hours">--</div>
+          <div class="countdown-label">Horas</div>
+        </div>
+      </div>
+      <div class="countdown-connector">·</div>
+      <div class="countdown-item">
+        <div class="countdown-block">
+          <div class="countdown-num" id="cd-min">--</div>
+          <div class="countdown-label">Minutos</div>
+        </div>
+      </div>
+      <div class="countdown-connector">·</div>
+      <div class="countdown-item">
+        <div class="countdown-block">
+          <div class="countdown-num" id="cd-sec">--</div>
+          <div class="countdown-label">Segundos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+  <section id="presentes-section">
+    <div class="presentes-inner">
+      <div class="presentes-header" id="presentes">
+        <div class="reveal">
+          <div class="section-eyebrow">Lista de presentes</div>
+          <h2 class="section-title">Escolha o seu <em>presente</em></h2>
+          <p class="section-body">Clique no presente que deseja dar e registre seu nome. Assim evitamos duplicatas e garantimos que cada item chegue com muito carinho para nós!</p>
+        </div>
+
+        <!-- Banner de status da conexão Firebase -->
+        <div id="fb-status" style="
+          margin-top:1.5rem; max-width:560px;
+          display:flex; align-items:center; gap:.75rem;
+          padding:.75rem 1.1rem; border-radius:3px;
+          background:rgba(184,146,74,.12); border:1px solid rgba(184,146,74,.35);
+          font-size:.76rem; color:var(--text-soft); letter-spacing:.04em;
+          transition: opacity .4s;
+        ">
+          <span id="fb-status-dot" style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:fbPulse 1.2s ease-in-out infinite"></span>
+          <span id="fb-status-msg">Conectando ao banco de dados…</span>
+        </div>
+
+        <div class="gifts-progress-wrap reveal reveal-delay-2">
+          <div class="gifts-progress-stats">
+            <span class="gifts-progress-text" id="progress-text">0 presentes escolhidos</span>
+            <span class="gifts-progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="gifts-progress-track">
+            <div class="gifts-progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gifts-categories"></div>
+    </div>
+  </section>
+
+  <!-- MODAL RESERVAR -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-field">
+        <span class="modal-gift-emoji" id="modal-gift-emoji">🎁</span>
+        <div class="modal-title" id="modal-gift-name"></div>
+        <p class="modal-subtitle">Informe seu nome para reservar este presente. Que alegria ter você nessa celebração! 💕</p>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="modal-input">Seu nome completo</label>
+        <input type="text" id="modal-input" placeholder="Ex: Maria e João Silva" maxlength="60" />
+      </div>
+      <button class="btn btn-primary" id="modal-confirm">Reservar presente</button>
+    </div>
+  </div>
+
+  <!-- MODAL SURPRESA -->
+  <div class="modal-overlay" id="modal-custom">
+    <div class="modal">
+      <button class="modal-close" id="modal-custom-close">✕</button>
+      <span class="modal-gift-emoji">🎀</span>
+      <div class="modal-title">Presente Surpresa</div>
+      <p class="modal-subtitle">Quer surpreender com algo especial? Registre aqui seu presente e seu nome para que o casal saiba quem está presenteando!</p>
+      <div class="modal-field">
+        <label class="modal-label" for="custom-name-input">Seu nome completo</label>
+        <input type="text" id="custom-name-input" placeholder="Seu nome completo" maxlength="60" />
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="custom-gift-input">O que você vai presentear?</label>
+        <input type="text" id="custom-gift-input" placeholder="Descreva seu presente" maxlength="80" />
+      </div>
+      <button class="btn btn-primary" id="modal-custom-confirm" style="background:var(--gold);border-color:var(--gold)">
+        Registrar presente surpresa
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-ornament">❤</div>
+    <div class="footer-names">Pamela &amp; Stepherson</div>
+    <div class="footer-date">24 · Outubro · 2026</div>
+    <div class="footer-location">Campina Grande, Paraíba — Brasil</div>
+    <div class="footer-heart">♥</div>
+  </footer>
+
+  <script>
+    // ── NAV scroll ──────────────────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── MOBILE MENU ─────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+    // ── PARTICLES ───────────────────────────────────────────
+    (function spawnParticles() {
+      const container = document.getElementById('particles-container');
+      if (!container) return;
+      container.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden';
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        const size = Math.random() * 2.5 + .8;
+        p.className = 'particle';
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const dur = Math.random() * 18 + 12;
+        const delay = Math.random() * -20;
+        p.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${x}%; top:${y}%;
+          opacity:${Math.random() * .25 + .12};
+          animation: floatParticle${i % 3} ${dur}s ${delay}s ease-in-out infinite;
+        `;
+        container.appendChild(p);
+      }
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes floatParticle0 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(20px,-30px)} 66%{transform:translate(-15px,15px)} }
+        @keyframes floatParticle1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-25px,-20px)} }
+        @keyframes floatParticle2 { 0%,100%{transform:translate(0,0)} 40%{transform:translate(15px,25px)} 80%{transform:translate(-20px,-10px)} }
+      `;
+      document.head.appendChild(style);
+    })();
+
+    // ── COUNTDOWN ───────────────────────────────────────────
+    const weddingDate = new Date('2026-10-24T17:00:00');
+    const prevVals = { days: null, hours: null, min: null, sec: null };
+    function updateCountdown() {
+      const diff = weddingDate - new Date();
+      if (diff <= 0) {
+        ['cd-days','cd-hours','cd-min','cd-sec'].forEach(id => document.getElementById(id).textContent = '00');
+        return;
+      }
+      const vals = {
+        days:  String(Math.floor(diff/86400000)).padStart(2,'0'),
+        hours: String(Math.floor((diff%86400000)/3600000)).padStart(2,'0'),
+        min:   String(Math.floor((diff%3600000)/60000)).padStart(2,'0'),
+        sec:   String(Math.floor((diff%60000)/1000)).padStart(2,'0'),
+      };
+      const ids = { days:'cd-days', hours:'cd-hours', min:'cd-min', sec:'cd-sec' };
+      Object.entries(vals).forEach(([k,v]) => {
+        const el = document.getElementById(ids[k]);
+        if (prevVals[k] !== v) {
+          el.textContent = v;
+          el.classList.remove('bump');
+          void el.offsetWidth;
+          el.classList.add('bump');
+          prevVals[k] = v;
+        }
+      });
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    // ── GIFTS DATA ──────────────────────────────────────────
+    const CATEGORIES = [
+      {
+        id: 'cozinha', label: '🍳 Cozinha', gifts: [
+          { id: 1,  emoji: '❄️', name: 'Geladeira',               desc: 'Geladeira frost free, 2 portas' },
+          { id: 2,  emoji: '🌬️', name: 'Air Fryer',               desc: 'Fritadeira sem óleo, 4L' },
+          { id: 3,  emoji: '🔥', name: 'Fogão',                   desc: 'Fogão 4 bocas com forno' },
+          { id: 4,  emoji: '🥘', name: 'Assadeiras',              desc: 'Conjunto com 3 assadeiras antiaderentes' },
+          { id: 5,  emoji: '📡', name: 'Micro-ondas',             desc: 'Micro-ondas 30L, bivolt' },
+          { id: 6,  emoji: '🍹', name: 'Liquidificador',          desc: 'Liquidificador 1000W, 3 velocidades' },
+          { id: 7,  emoji: '🥣', name: 'Batedeira',               desc: 'Batedeira planetária 600W' },
+          { id: 8,  emoji: '🥪', name: 'Sanduícheira',            desc: 'Sanduícheira e grill elétrico' },
+          { id: 9,  emoji: '🍲', name: 'Jogo de panelas',         desc: 'Conjunto com 5 panelas antiaderentes' },
+          { id: 10, emoji: '☕', name: 'Cafeteira',               desc: 'Cafeteira elétrica 12 xícaras' },
+          { id: 11, emoji: '🥛', name: 'Jogo de copos',           desc: 'Jogo com 6 copos de vidro' },
+          { id: 12, emoji: '🍽️', name: 'Jogo de talheres',        desc: 'Jogo com 24 peças, inox' },
+          { id: 13, emoji: '🔪', name: 'Faqueiro',                desc: 'Faqueiro com suporte de madeira, 6 peças' },
+          { id: 14, emoji: '🫖', name: 'Jogo de xícaras',         desc: 'Jogo com 6 xícaras de porcelana + pires' },
+          { id: 15, emoji: '🥗', name: 'Travessas e Refratários', desc: 'Conjunto de travessas de vidro temperado' },
+          { id: 16, emoji: '🧃', name: 'Jarra de Suco',           desc: 'Jarra de vidro 1,5L com tampa' },
+        ]
+      },
+      {
+        id: 'sala', label: '🛋️ Sala', gifts: [
+          { id: 17, emoji: '🛋️', name: 'Sofá',           desc: 'Sofá retrátil e reclinável 3 lugares' },
+          { id: 18, emoji: '📺', name: 'Smart TV',        desc: 'Smart TV 55" 4K UHD' },
+          { id: 19, emoji: '🪴', name: 'Vaso decorativo', desc: 'Vaso de cerâmica artesanal grande' },
+          { id: 20, emoji: '🖼️', name: 'Quadro para sala',desc: 'Quadro decorativo 80×60cm' },
+        ]
+      },
+      {
+        id: 'outros', label: '🏠 Outros', gifts: [
+          { id: 21, emoji: '🌬️', name: 'Ventilador',            desc: 'Ventilador de torre 40cm, silencioso' },
+          { id: 22, emoji: '🛏️', name: 'Kit Almofadas',         desc: 'Kit com 4 almofadas decorativas' },
+          { id: 23, emoji: '🛌', name: 'Jogo de Cama',          desc: 'Jogo de cama casal 400 fios, cor cru' },
+          { id: 24, emoji: '🌀', name: 'Aspirador de pó',       desc: 'Aspirador de pó e água 1600W' },
+          { id: 25, emoji: '👔', name: 'Ferro de passar roupa', desc: 'Ferro a vapor 2400W, base cerâmica' },
+          { id: 26, emoji: '🫧', name: 'Máquina Lava e Seca',   desc: 'Lava e seca 11kg, inverter' },
+        ]
+      }
+    ];
+
+    // ══════════════════════════════════════════════════════════
+    //  BANCO DE DADOS — JSONBin.io
+    //  Como funciona: o JSONBin guarda um objeto JSON na nuvem.
+    //  Quando alguém reserva um presente, lemos o objeto atual,
+    //  adicionamos a reserva e salvamos de volta.
+    //  Qualquer pessoa que abrir o site vai ver a mesma lista.
+    // ══════════════════════════════════════════════════════════
+
+    // ── CONFIGURAÇÃO — só mexa aqui ──────────────────────────
+    const JSONBIN_KEY = '$2a$10$CI1Ye6VoWUkVDqHa5C.omu.3r9NO37jxQsLTGGM3M3ANSRsg7ehBu';
+    const JSONBIN_URL = '6a54003ef5f4af5e29855d62'; // ← você vai preencher no Passo 2 abaixo
+    // ────────────────────────────────────────────────────────
+
+    // Lê os dados atuais do banco
+    async function dbRead() {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_URL}/latest`, {
+        headers: { 'X-Master-Key': JSONBIN_KEY }
+      });
+      if (!res.ok) throw new Error('Erro ao ler banco: ' + res.status);
+      const json = await res.json();
+      return json.record; // { presentes: { "1": "Maria", "3": "João" }, surpresas: [...] }
+    }
+
+    // Salva os dados atualizados no banco
+    async function dbWrite(data) {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_URL}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': JSONBIN_KEY
+        },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('Erro ao salvar banco: ' + res.status);
+      return res.json();
+    }
+
+    // Reserva um presente da lista
+    async function saveReserva(giftId, buyerName) {
+      try {
+        setStatus('loading');
+        const data = await dbRead();
+        if (data.presentes[giftId]) {
+          alert('Este presente já foi reservado por outra pessoa. A lista será atualizada.');
+          await carregarDados();
+          return false;
+        }
+        data.presentes[giftId] = buyerName;
+        await dbWrite(data);
+        state = data.presentes;
+        return true;
+      } catch (err) {
+        console.error(err);
+        alert('Não foi possível salvar. Verifique sua conexão e tente novamente.');
+        return false;
+      } finally {
+        setStatus('connected');
+      }
+    }
+
+    // Salva um presente surpresa
+    async function saveSurpresa(name, gift) {
+      try {
+        const data = await dbRead();
+        data.surpresas = data.surpresas || [];
+        data.surpresas.push({ name, gift });
+        await dbWrite(data);
+        custom = data.surpresas;
+        return true;
+      } catch (err) {
+        console.error(err);
+        alert('Não foi possível salvar. Verifique sua conexão e tente novamente.');
+        return false;
+      }
+    }
+
+    // Carrega os dados e atualiza a tela
+    async function carregarDados() {
+      try {
+        setStatus('loading');
+        const data = await dbRead();
+        state  = data.presentes  || {};
+        custom = data.surpresas  || [];
+        renderAll();
+        setStatus('connected');
+      } catch (err) {
+        console.error(err);
+        // Se o BIN ainda não foi criado, avisa
+        if (JSONBIN_URL === 'COLE_O_BIN_ID_AQUI') {
+          setStatus('setup');
+        } else {
+          setStatus('error');
+        }
+        // Mesmo com erro, mostra a lista (sem reservas)
+        renderAll();
+      }
+    }
+
+    // Atualiza o banner de status
+    function setStatus(type) {
+      const el  = document.getElementById('fb-status');
+      const dot = document.getElementById('fb-status-dot');
+      const msg = document.getElementById('fb-status-msg');
+      if (!el) return;
+      el.className = '';
+      if (type === 'loading') {
+        el.style.display = 'flex'; el.style.opacity = '1';
+        dot.style.background = 'var(--gold)'; dot.style.animation = 'fbPulse 1.2s infinite';
+        msg.textContent = 'Carregando lista…';
+      } else if (type === 'connected') {
+        el.classList.add('connected');
+        dot.style.background = 'var(--wine)'; dot.style.animation = 'none';
+        msg.textContent = 'Lista sincronizada ✓ — reservas salvas para todos';
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.style.display='none', 400); }, 3500);
+      } else if (type === 'setup') {
+        el.style.background = 'rgba(184,146,74,.12)'; el.style.borderColor = 'rgba(184,146,74,.4)';
+        dot.style.background = 'var(--gold)'; dot.style.animation = 'none';
+        msg.innerHTML = '⚙️ <strong>Configure o banco:</strong> siga o passo 2 no código (COLE_O_BIN_ID_AQUI)';
+      } else {
+        el.classList.add('error');
+        dot.style.background = '#b43c3c'; dot.style.animation = 'none';
+        msg.textContent = '⚠ Erro ao conectar. Verifique sua internet e recarregue.';
+      }
+    }
+
+    const CUSTOM_KEY = 'casamento_ps_custom_v3'; // fallback local apenas
+    function loadCustom() { try { return JSON.parse(localStorage.getItem(CUSTOM_KEY)) || []; } catch { return []; } }
+
+    let state  = {};
+    let custom = loadCustom();
+    let pendingGiftId = null;
+
+    // Inicia carregando os dados
+    carregarDados();
+
+    function totalGifts() { return CATEGORIES.reduce((acc,c) => acc + c.gifts.length, 0); }
+
+    function updateProgress() {
+      const taken = Object.keys(state).length + custom.length;
+      const total = totalGifts();
+      const pct   = Math.min(100, Math.round(taken / total * 100));
+      document.getElementById('progress-text').textContent = `${taken} de ${total} presentes escolhidos`;
+      document.getElementById('progress-pct').textContent  = `${pct}%`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    function renderAll() {
+      const container = document.getElementById('gifts-categories');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((cat, ci) => {
+        const section = document.createElement('div');
+        section.className = 'gifts-category reveal' + (ci > 0 ? ' reveal-delay-' + Math.min(ci,4) : '');
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `<div class="category-title">${cat.label}</div><div class="category-line"></div>`;
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'gifts-grid';
+
+        cat.gifts.forEach(gift => {
+          const buyer = state[gift.id];
+          const card  = document.createElement('div');
+          card.className = 'gift-card' + (buyer ? ' taken' : '');
+          card.innerHTML = `
+            ${buyer ? '<div class="gift-taken-check">✓</div>' : ''}
+            <span class="gift-emoji">${gift.emoji}</span>
+            <div class="gift-name">${gift.name}</div>
+            <div class="gift-desc">${gift.desc}</div>
+            ${buyer
+              ? `<span class="gift-buyer">🎁 ${buyer}</span>`
+              : `<span class="gift-cta">Quero dar este presente</span>`}
+          `;
+          if (!buyer) card.addEventListener('click', () => openModal(gift));
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+
+      const surpriseSection = document.createElement('div');
+      surpriseSection.className = 'gifts-category reveal';
+      const surpriseHeader = document.createElement('div');
+      surpriseHeader.className = 'category-header';
+      surpriseHeader.innerHTML = `<div class="category-title">🎀 Presente Surpresa</div><div class="category-line"></div>`;
+      surpriseSection.appendChild(surpriseHeader);
+
+      const surpriseGrid = document.createElement('div');
+      surpriseGrid.className = 'gifts-grid';
+
+      const addCard = document.createElement('div');
+      addCard.className = 'gift-card custom-card';
+      addCard.innerHTML = `
+        <span class="gift-emoji">✨</span>
+        <div class="gift-name">Dar outro presente</div>
+        <div class="gift-desc">Quer surpreender com algo especial que não está na lista? Registre aqui!</div>
+        <span class="gift-cta gift-cta-gold">Registrar presente</span>
+      `;
+      addCard.addEventListener('click', () => document.getElementById('modal-custom').classList.add('open'));
+      surpriseGrid.appendChild(addCard);
+
+      custom.forEach(item => {
+        const c = document.createElement('div');
+        c.className = 'gift-card taken custom-card';
+        c.innerHTML = `
+          <div class="gift-taken-check">✓</div>
+          <span class="gift-emoji">🎀</span>
+          <div class="gift-name">${item.gift}</div>
+          <div class="gift-desc">Presente surpresa registrado</div>
+          <span class="gift-buyer">🎁 ${item.name}</span>
+        `;
+        surpriseGrid.appendChild(c);
+      });
+
+      surpriseSection.appendChild(surpriseGrid);
+      container.appendChild(surpriseSection);
+
+      updateProgress();
+      initReveal();
+    }
+
+    function openModal(gift) {
+      pendingGiftId = gift.id;
+      document.getElementById('modal-gift-emoji').textContent = gift.emoji;
+      document.getElementById('modal-gift-name').textContent  = gift.name;
+      document.getElementById('modal-input').value = '';
+      document.getElementById('modal-input').style.borderColor = '';
+      document.getElementById('modal').classList.add('open');
+      setTimeout(() => document.getElementById('modal-input').focus(), 150);
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); pendingGiftId = null; }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+    document.getElementById('modal-confirm').addEventListener('click', async () => {
+      const name = document.getElementById('modal-input').value.trim();
+      if (!name) {
+        document.getElementById('modal-input').style.borderColor = 'var(--wine)';
+        document.getElementById('modal-input').focus(); return;
+      }
+      const btn = document.getElementById('modal-confirm');
+      btn.textContent = 'Salvando…';
+      btn.disabled = true;
+      const ok = await saveReserva(pendingGiftId, name);
+      btn.textContent = 'Reservar presente';
+      btn.disabled = false;
+      if (ok) { closeModal(); renderAll(); }
+    });
+    document.getElementById('modal-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('modal-confirm').click();
+    });
+
+    document.getElementById('modal-custom-close').addEventListener('click', () =>
+      document.getElementById('modal-custom').classList.remove('open'));
+    document.getElementById('modal-custom').addEventListener('click', e => {
+      if (e.target === document.getElementById('modal-custom'))
+        document.getElementById('modal-custom').classList.remove('open');
+    });
+    document.getElementById('modal-custom-confirm').addEventListener('click', async () => {
+      const name = document.getElementById('custom-name-input').value.trim();
+      const gift = document.getElementById('custom-gift-input').value.trim();
+      if (!name) document.getElementById('custom-name-input').style.borderColor = 'var(--wine)';
+      if (!gift) document.getElementById('custom-gift-input').style.borderColor = 'var(--wine)';
+      if (!name || !gift) return;
+      const btn = document.getElementById('modal-custom-confirm');
+      btn.textContent = 'Salvando…'; btn.disabled = true;
+      const ok = await saveSurpresa(name, gift);
+      btn.textContent = 'Registrar presente surpresa'; btn.disabled = false;
+      if (ok) {
+        document.getElementById('modal-custom').classList.remove('open');
+        document.getElementById('custom-name-input').value = '';
+        document.getElementById('custom-gift-input').value = '';
+        renderAll();
+      }
+    });
+
+    function initReveal() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    renderAll();
+    initReveal();
+  </script>
+</body>
+</html>
